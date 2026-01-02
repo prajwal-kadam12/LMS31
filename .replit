@@ -1,0 +1,63 @@
+modules = ["nodejs-20", "php-8.2", "web"]
+[agent]
+expertMode = true
+integrations = ["replitmail:1.0.0", "resend:1.0.0", "javascript_openai_ai_integrations:2.0.0"]
+
+[nix]
+channel = "stable-25_05"
+packages = ["php82", "mysql80", "unzip"]
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["npm", "run", "start"]
+build = ["npm", "run", "build"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Frontend"
+
+[[workflows.workflow]]
+name = "Frontend"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 5001
+externalPort = 8081
+
+[userenv]
+
+[userenv.shared]
+MYSQL_HOST = "82.25.105.94"
+MYSQL_PORT = "3306"
+MYSQL_DATABASE = "cybaemtechnet_LMS_Project"
+MYSQL_USER = "cybaemtechnet_LMS_Project"
+MYSQL_PASSWORD = "PrajwalAK12"
+APP_ENV = "development"
+SMTP_HOST = "mail.cybaemtech.net"
+SMTP_SECURE = "ssl"
+SMTP_PASS = "Cybaem@2026"
+SMTP_FROM_NAME = "License Management System"
+SMTP_USER = "accounts@cybaemtech.net"
+SMTP_AUTH = "true"
+SMTP_FROM_EMAIL = "accounts@cybaemtech.net"
+SMTP_PORT = "465"
